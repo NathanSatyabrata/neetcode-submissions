@@ -1,0 +1,11 @@
+class Solution:
+    def replaceElements(self, arr: List[int]) -> List[int]:
+        ans = [-1] * len(arr)
+
+        largest = arr[-1]
+
+        for i in range(len(arr) - 2, -1, -1):
+            ans[i] = largest
+            largest = max(largest, arr[i])
+        return ans
+        
